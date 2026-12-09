@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demo schema for the structure produced from example-input.json.
+     Replace with the official CESOP XSDs via cesop.xsd.files when your JSON maps to the official message. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="CESOPDemoReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="reportingPsp">
+          <xs:complexType><xs:sequence>
+            <xs:element name="pspId" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="country" type="Country"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="payee">
+          <xs:complexType><xs:sequence>
+            <xs:element name="payeeId" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="tradingName" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" minOccurs="0">
+              <xs:complexType><xs:sequence>
+                <xs:element name="street" type="xs:string"/>
+                <xs:element name="city" type="xs:string"/>
+                <xs:element name="postalCode" type="xs:string"/>
+                <xs:element name="country" type="Country"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="reportingPeriod" type="xs:string"/>
+        <xs:element name="payments">
+          <xs:complexType><xs:sequence>
+            <xs:element name="item" maxOccurs="unbounded">
+              <xs:complexType><xs:sequence>
+                <xs:element name="paymentId" type="xs:string"/>
+                <xs:element name="payerCountry" type="Country"/>
+                <xs:element name="merchantReference" type="xs:string"/>
+                <xs:element name="buyerDetails" minOccurs="0">
+                  <xs:complexType><xs:sequence>
+                    <xs:element name="name" type="xs:string"/>
+                    <xs:element name="email" type="xs:string" minOccurs="0"/>
+                  </xs:sequence></xs:complexType>
+                </xs:element>
+                <xs:element name="paymentPurpose" type="xs:string" minOccurs="0"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="Country">
+    <xs:restriction base="xs:string"><xs:pattern value="[A-Z]{2}"/></xs:restriction>
+  </xs:simpleType>
+</xs:schema>

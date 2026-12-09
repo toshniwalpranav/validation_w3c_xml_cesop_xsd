@@ -1,0 +1,44 @@
+{
+  "reportingPsp": {
+    "pspId": "PSP-DE-2026-050",
+    "name": "Europa & Payments GmbH",
+    "country": "DE"
+  },
+  "payee": {
+    "payeeId": "PAYEE-DE-00050",
+    "name": "Muller & Sons Electronics GmbH",
+    "tradingName": "Cafe <Star> Munich",
+    "address": {
+      "street": "12 King's Road",
+      "city": "Munich",
+      "postalCode": "80331",
+      "country": "DE"
+    }
+  },
+  "reportingPeriod": "2026-Q3",
+  "payments": [
+    {
+      "paymentId": "PAY-2026-0201",
+      "payerCountry": "FR",
+      "merchantReference": "Order A & B",
+      "buyerDetails": {
+        "name": "John O'Connor",
+        "email": "john.oconnor@example.test"
+      },
+      "paymentPurpose": "Purchase of electronics <Premium>"
+    },
+    {
+      "paymentId": "PAY-2026-0202",
+      "payerCountry": "ES",
+      "merchantReference": "Invoice \"2026-02\"",
+      "buyerDetails": {
+        "name": "Maria Garcia"
+      }
+    },
+    {
+      "paymentId": "PAY-2026-0203",
+      "payerCountry": "BE",
+      "merchantReference": "Customer's order > standard"
+    }
+  ]
+}
